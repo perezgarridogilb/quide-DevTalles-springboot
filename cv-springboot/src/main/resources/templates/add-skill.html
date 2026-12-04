@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+</head>
+<body>
+    <pre th:text="${skills}">debug</pre>
+    <h1>Nuestras Habilidades</h1>
+<form th:action="@{/skills/add}" th:object="${skill}" method="post">
+    <label th:for="nombre">Nombre</label>
+    <input type="text" th:field="*{name}">
+    <button type="submit">Guardar</button>
+</form>
+</body>
+</html>
