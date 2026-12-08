@@ -11,12 +11,19 @@ import com.devtalles.cv_springboot.cv.model.Person;
 @RequestMapping("/cv")
 public class CvWebController {
 
-    @GetMapping("/index")
-    public String index(Model model) {
-                Person person = new Person("Gabriel", "Chaldú", "Desarrollador Java");
+    private final Person person;
 
-        model.addAttribute("name", "Gabriel");
-        model.addAttribute("persona", person);
+    public CvWebController(Person person) {
+        this.person = person;
+    }
+
+    @GetMapping({"", "/index", "/cv"})
+    public String index(Model model) {
+        //         Person person = new Person("Gabriel", "Chaldú", "Desarrollador Java");
+
+        model.addAttribute("name", person.getFirstName());
+        // model.addAttribute("persona", person);
+        model.addAttribute("property", person.getFirstName());
         return "index";
     }
 

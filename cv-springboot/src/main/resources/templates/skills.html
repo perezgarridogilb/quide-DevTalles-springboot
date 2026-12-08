@@ -1,29 +1,47 @@
 <!doctype html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <title>Document</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
-    <pre th:text="${skills}">debug</pre>
-<h1>Nuestras Habilidades</h1>
-<p th:if="${skills.isEmpty()}">No hay datos</p>
-<ul th:if="${!skills.isEmpty()}">
-    <li th:each="skill : ${skills}" th:text="${skill}">Skill</li>
-</ul>
+    <pre th:text="${skills2}">debug</pre>
+    <h1>Nuestras Habilidades</h1>
+    <p th:if="${skills.isEmpty()}">No hay datos</p>
+    <ul th:if="${!skills.isEmpty()}">
+        <!-- <li th:each="skill : ${skills}" th:text="'Habilidad: ' + ${skill.name} + ' Nivel: ' + ${skill.level}">Skill</li> -->
+        <li th:each="skill, stat : ${skills}">
+            <span th:text="'Habilidad: ' + ${skill.name} + ' Nivel: ' + ${skill.level}"></span>
+            <a th:href="@{'/skills/id/' + ${stat.index}}">Ver detalle</a>
+            <span th:text="${stat.count}"></span>
+<span th:text="${stat.size}"></span>
+            <span th:if="${stat.first}">(Primera)</span>
+<span th:if="${stat.last}">(Última)</span>
+<span th:if="${stat.even}">[Par]</span>
+<span th:if="${stat.odd}">[Impar]</span>
+        </li>
+    </ul>
 
-<h1>Nuestras Habilidades 2</h1>
-<p th:if="${skills2.isEmpty()}">No hay datos</p>
-<ul th:if="${!skills2.isEmpty()}">
-    <li th:each="skill : ${skills2}" th:text="${skill}">Skill</li>
-</ul>
+    <!-- <body>
+    <pre th:text="${skills2}">debug</pre>
+    <h1>Nuestras Habilidades</h1>
+    <p th:if="${#lists.isEmpty(skills2)}">No hay datos</p>
+    <ul th:unless="${#lists.isEmpty(skills2)}">
+        <li th:each="skill : ${skills2}" th:text="${skill.name}">Skill</li>
+    </ul>
+</body> -->
 
-<form method="get" action="/skills">
-    <label th:for="nombre">Buscar</label>
-    <!-- mismo name -->
-    <input type="text" th:value="${filter}" name="filter">
-    <button type="submit">Buscar</button>
-</form>
+    <form method="get" action="/skills">
+        <label th:for="nombre">Buscar</label>
+        <!-- mismo name -->
+        <input type="text" th:value="${filter}" name="filter">
+        <button type="submit">Buscar</button>
+    </form>
 </body>
+
 </html>

@@ -8,5 +8,6 @@
 <body>
     <p th:text="'Hola, ' + ${name} + ' ! ' ">Texto por defecto</p>
     <p th:if="${name.length() < 3}" style="color: red;">Error, el nombre tiene menos de 3 caracteres</p>
+    <p th:text="'property: ' + ${property}"></p>
 </body>
 </html>
