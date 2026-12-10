@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.devtalles.cv_springboot.cv.model.Skill;
 
@@ -56,21 +57,67 @@ public String showFilteredSkill(@PathVariable String name, @PathVariable String 
                             && skill.getLevel().equalsIgnoreCase(level))
             .toList();
             
+
+if (skillsFilter.isEmpty()) {
+    // forward es ideal cuando queremos reutilizar la lógica y la vista sin perder el model porque es la misma petición
+    // redirect model no sobrevive
+    model.addAttribute("filterMessage", "No se encontraron resultados para: " + name);
+    return "forward:/skills";
+}
     model.addAttribute("skills", skillsFilter);
     model.addAttribute("filterMessage", "Filtro: " + name + " - " + level);
     return "skills";
 }
+/* 
+model.addAttribute(...): vive solo en el Model de la petición actual. Funciona si renderizas una vista directa o haces forward:, pero se pierde si haces redirect: (a menos que vaya en query/path params).
 
-@GetMapping("/name/{name}")
-public String showFilteredSkill(@PathVariable String name, Model model) {
+redirectAttributes.addFlashAttribute(...): se guarda temporalmente en sesión para sobrevivir a un redirect:, pasa al Model de la siguiente petició
+*/
+// @GetMapping("/name/{name}")
+// public String showFilteredSkill(@PathVariable String name, Model model) {
 
-    List<Skill> skillsFilter = skills.stream()
-            .filter(skill -> skill.getName().equalsIgnoreCase(name) )
-            .toList();
+//     List<Skill> skillsFilter = skills.stream()
+//             .filter(skill -> skill.getName().equalsIgnoreCase(name) )
+//             .toList();
             
-    model.addAttribute("skills", skillsFilter);
-    model.addAttribute("filterMessage", "Filtro: " + name);
-    return "skills";
+//     if (skillsFilter.isEmpty()) {
+//     model.addAttribute("filterMessage", "No se encontraron resultados para: " + name);
+//     return "forward:/skills";
+// }
+            
+//     model.addAttribute("skills", skillsFilter);
+//     model.addAttribute("filterMessage", "Filtro: " + name);
+//     return "skills";
+// }
+// @GetMapping("/name/{name}")
+// public String showFilteredSkill(@PathVariable String name, RedirectAttributes redirectAttributes) {
+
+//     List<Skill> skillsFilter = skills.stream()
+//             .filter(skill -> skill.getName().equalsIgnoreCase(name) )
+//             .toList();
+            
+//     if (skillsFilter.isEmpty()) {
+//     redirectAttributes.addFlashAttribute("filterMessage", "No se encontraron resultados para: " + name);
+//     return "redirect:/skills?filter="+name;
+// }
+            
+//     // redirectAttributes.addFlashAttribute("skills", skillsFilter);
+//     redirectAttributes.addFlashAttribute("filterMessage", "Filtro: " + name);
+//     return "redirect:/skills?filter="+name;
+// }
+@GetMapping("/name/{name}")
+public String showFilteredSkill(@PathVariable String name, RedirectAttributes redirectAttributes) {
+
+    boolean hasResults = skills.stream()
+            .anyMatch( skill -> skill.getName().equalsIgnoreCase(name));
+
+    if (!hasResults) {
+        redirectAttributes.addFlashAttribute("filterMessage", "No results found for: " + name);
+    } else {
+        redirectAttributes.addFlashAttribute("filterMessage", "Filter: " + name);
+    }
+
+    return "redirect:/skills?filter=" + name;
 }
 
     @GetMapping

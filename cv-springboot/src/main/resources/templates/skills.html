@@ -26,7 +26,7 @@
 <span th:if="${stat.odd}">[Impar]</span>
         </li>
     </ul>
-
+<p th:if="${filterMessage}" th:text="${filterMessage}"></p>
     <!-- <body>
     <pre th:text="${skills2}">debug</pre>
     <h1>Nuestras Habilidades</h1>
