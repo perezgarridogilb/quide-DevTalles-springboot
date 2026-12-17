@@ -1,4 +1,4 @@
-package com.portfolio.my_portfolio_backend.service;
+package com.portfolio.my_portfolio_backend.repository;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -19,7 +19,7 @@ import org.springframework.stereotype.Repository;
 import com.portfolio.my_portfolio_backend.model.Education;
 
 @Repository
-public class EducationRepositoryImpl implements IEducationRespository {
+public class EducationRepositoryImpl implements IEducationRepository {
 
        private final JdbcTemplate jdbcTemplate;
 
@@ -118,6 +118,9 @@ public class EducationRepositoryImpl implements IEducationRespository {
             return Optional.empty();
         }
     }
+
+
+
 
     @Override
     public List<Education> findAll() {
