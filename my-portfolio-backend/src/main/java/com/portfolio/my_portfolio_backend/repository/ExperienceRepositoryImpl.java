@@ -56,7 +56,7 @@ public class ExperienceRepositoryImpl implements IExperienceRepository {
         if (experience.getId() == null) {
             // INSERT
             String sql = "INSERT INTO experiences (job_title, company_name, start_date, end_date, description, " +
-                         "personal_info_id) VALUES (?, ?, ?, ?, ?, ?) RETURNING id";
+                         "personal_info_id) VALUES (?, ?, ?, ?, ?, ?)";
             KeyHolder keyHolder = new GeneratedKeyHolder();
 
             jdbcTemplate.update(connection -> {
@@ -94,6 +94,7 @@ public class ExperienceRepositoryImpl implements IExperienceRepository {
         jdbcTemplate.update(sql, id);
     }
 
+    @Override
     public List<Experience> findByPersonalInfoId(Long personalInfoId) {
         String sql = "SELECT id, job_title, company_name, start_date, end_date, description, personal_info_id FROM experiences WHERE personal_info_id = ?";
         return jdbcTemplate.query(sql, experienceRowMapper, personalInfoId);
