@@ -60,8 +60,12 @@ public String showFilteredSkill(@PathVariable String name, @PathVariable String 
 
 if (skillsFilter.isEmpty()) {
     // forward es ideal cuando queremos reutilizar la lógica y la vista sin perder el model porque es la misma petición
+    // la URL del navegador no cambia
+    // bueno para búsquedas
     // redirect model no sobrevive
     model.addAttribute("filterMessage", "No se encontraron resultados para: " + name);
+        model.addAttribute("skills", skillsFilter);
+
     return "forward:/skills";
 }
     model.addAttribute("skills", skillsFilter);
