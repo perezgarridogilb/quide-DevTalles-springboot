@@ -15,14 +15,14 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.portfolio.my_portfolio_backend.model.PersonalInfo;
-import com.portfolio.my_portfolio_backend.service.IPersonaService;
+import com.portfolio.my_portfolio_backend.service.IPersonalInfoService;
 
 @RestController
 @RequestMapping("/api/test-personal-info")
 public class PersonalInfoTestController {
-    private final IPersonaService personalInfoService;
+    private final IPersonalInfoService personalInfoService;
 
-    public PersonalInfoTestController(IPersonaService personalInfoService) {
+    public PersonalInfoTestController(IPersonalInfoService personalInfoService) {
         this.personalInfoService = personalInfoService;
     }
 

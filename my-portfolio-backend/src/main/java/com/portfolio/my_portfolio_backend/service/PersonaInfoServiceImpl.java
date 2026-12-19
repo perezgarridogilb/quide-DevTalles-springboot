@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.BeanPropertyBindingResult;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.Validator;
@@ -16,7 +17,7 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
-public class PersonaInfoServiceImpl implements IPersonaService {
+public class PersonaInfoServiceImpl implements IPersonalInfoService {
 
     private final IPersonalInfoRepository personalInfoRepository;
         private final Validator validator;
@@ -26,6 +27,7 @@ public class PersonaInfoServiceImpl implements IPersonaService {
     // }
 
 @Override
+@Transactional
 public PersonalInfo save(PersonalInfo personalInfo){
     BindingResult result = new BeanPropertyBindingResult(personalInfo, "personalInfo");
     validator.validate(personalInfo, result);
@@ -38,6 +40,7 @@ if(result.hasErrors()){
 }
 
 @Override
+@Transactional(readOnly = true)
 public Optional<PersonalInfo> findById(Long id) {
     return personalInfoRepository.findById(id);
 }
@@ -48,6 +51,7 @@ public List<PersonalInfo> findAll() {
 }
 
 @Override
+@Transactional
 public void deleteById(Long id) {
     personalInfoRepository.deleteById(id);
 }
