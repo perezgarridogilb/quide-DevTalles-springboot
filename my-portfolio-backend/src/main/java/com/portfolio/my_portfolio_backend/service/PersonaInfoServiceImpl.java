@@ -46,6 +46,7 @@ public Optional<PersonalInfo> findById(Long id) {
 }
 
 @Override
+@Transactional(readOnly = true)
 public List<PersonalInfo> findAll() {
     return personalInfoRepository.findAll();
 }
