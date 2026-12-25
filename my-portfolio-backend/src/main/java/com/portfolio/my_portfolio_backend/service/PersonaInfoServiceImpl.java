@@ -22,9 +22,7 @@ public class PersonaInfoServiceImpl implements IPersonalInfoService {
     private final IPersonalInfoRepository personalInfoRepository;
         private final Validator validator;
 
-    // public PersonaInfoServiceImpl(IPersonalInfoRepository personalInfoRepository) {
-    //     this.personalInfoRepository = personalInfoRepository;
-    // }
+
 
 @Override
 @Transactional
