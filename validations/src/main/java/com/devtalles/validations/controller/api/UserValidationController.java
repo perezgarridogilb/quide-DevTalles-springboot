@@ -23,16 +23,17 @@ public class UserValidationController {
 
     // @Valid ejecuta las reglas (como el FormRequest o $request->validate())
     // BindingResult solo guarda el resultado (como el $validator->errors() de Validator::make())
-    @PostMapping
+    @PostMapping({"/validate-and-save", "/validate-and-save/"})
     public ResponseEntity<String> validateAndSaveUser(@Valid @RequestBody User user, BindingResult bindingResult) {
 if(bindingResult.hasErrors()){
     List<String> errors = bindingResult.getAllErrors()
             .stream()
             .map(objectError -> objectError.getDefaultMessage())
             .toList();
+return ResponseEntity.badRequest().body("Errores de validación " + String.join(", ", errors));
 }
-        
-        userService.saveUser(user);
-        return ResponseEntity.ok("Usuario guardado");
-    }
+
+userService.saveUser(user);
+return ResponseEntity.ok("Usuario validado y guardado correctamente.");
+}
 }

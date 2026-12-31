@@ -3,9 +3,12 @@ package com.devtalles.validations.model;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;
 
@@ -27,16 +30,19 @@ public class User {
     private String name;
 
     @URL(message = "La URL de la red social no es válida")
-    private String socialMediaURL;
+    private String socialMediaUrl;
 
     @Past(message = "La fecha de nacimiento debe ser en el pasado")
     private LocalDate birthDate;
 
     @DecimalMin(value = "0.01", message = "El valor debe ser mayor a 0")
     @DecimalMax(value = "9999.99", message = "El valor no puede exceder 9999.99")
-    private BigDecimal amount;
+private BigDecimal amount;
 
-    private Boolean termsAccepted;
+@AssertTrue(message = "El usuario debe aceptar los términos y condiciones")
+private Boolean termsAccepted;
 
-    private Address address;
+@Valid
+@NotNull(message = "La dirección no puede ser nula")
+private Address address;
 }

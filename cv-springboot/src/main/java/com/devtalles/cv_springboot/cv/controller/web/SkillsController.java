@@ -54,7 +54,7 @@ public String showFilteredSkill(@PathVariable String name, @PathVariable String 
 
     List<Skill> skillsFilter = skills.stream()
             .filter(skill -> skill.getName().equalsIgnoreCase(name) 
-                            && skill.getLevel().equalsIgnoreCase(level))
+                            && String.valueOf(skill.getLevelPercentage()).equals(level))
             .toList();
             
 

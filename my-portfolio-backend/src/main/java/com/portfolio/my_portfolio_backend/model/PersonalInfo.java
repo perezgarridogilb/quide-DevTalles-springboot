@@ -1,5 +1,7 @@
 package com.portfolio.my_portfolio_backend.model;
 
+import org.hibernate.validator.constraints.URL;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -37,9 +39,9 @@ private String email;
 @NotBlank(message = "El teléfono no puede estar vacío")
 private String phone;
 
-@NotBlank(message = "LinkedIn es un red obligatoria")
+@URL(message = "LinkedIn es un red obligatoria")
 private String linkedinUrl;
 
-@NotBlank(message = "GitHub es una red obligatoria")
+@URL(message = "GitHub es una red obligatoria")
 private String githubUrl;
 }
