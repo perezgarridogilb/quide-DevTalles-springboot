@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "MyPortfolioBackendApplication",
+      "request": "launch",
+      "mainClass": "com.portfolio.my_portfolio_backend.MyPortfolioBackendApplication",
+      "projectName": "my-portfolio-backend",
+      "cwd": "${workspaceFolder}/my-portfolio-backend",
+      "envFile": "${workspaceFolder}/my-portfolio-backend/.env",
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "java",
+      "name": "Attach 5005 (SkillServiceTest)",
+      "request": "attach",
+      "hostName": "127.0.0.1",
+      "port": 5005
+    }
+  ]
+}
